@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.github.koswag";
+option java_outer_classname = "ChatProto";
+
+package chat;
+
+service ChatService {
+    rpc ReceiveMessages (ConnectRequest) returns (stream ChatMessage);
+    rpc SendMessage (ChatMessage) returns (ChatMessageResponse);
+}
+
+message ConnectRequest { }
+
+message ChatMessage {
+    string username = 1;
+    string messageContent = 2;
+}
+
+message ChatMessageResponse { }
